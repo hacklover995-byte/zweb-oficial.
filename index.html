@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zweb Oficial | SOCKS5 Private Server</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F1D382;
+            --black: #000000;
+            --dark: #0A0A0A;
+            --gray: #121212;
+            --neon: #39FF14;
+            --usdt: #26A17B;
+            --error: #ff4d4d;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body {
+            background-color: var(--black);
+            color: white;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px; 
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        header { margin-bottom: 50px; }
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: var(--gold);
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 40px 0 20px;
+            color: white;
+            border-bottom: 1px solid var(--gold);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* 1. SELECCIÓN DE PAÍS */
+        .grid-countries {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+        .item-country {
+            background: var(--gray);
+            border: 1px solid #222;
+            padding: 10px 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.7rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .item-country.selected { border-color: var(--gold); background: #1a1a1a; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+        .item-country span { font-size: 1.2rem; margin-bottom: 3px; }
+
+        /* 2. PLANES */
+        .plans-list { width: 100%; margin-top: 20px; }
+        .plan-card {
+            background: linear-gradient(180deg, #111 0%, #000 100%);
+            border: 1px solid #222;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .plan-name { color: var(--gold); font-weight: bold; font-size: 1.1rem; }
+        .plan-price { font-size: 2.2rem; margin: 10px 0; font-weight: 800; }
+        .plan-price span { font-size: 0.9rem; color: var(--gold-light); }
+        .plan-desc { font-size: 0.75rem; color: #666; margin-bottom: 15px; }
+
+        /* 3. PANEL DE PAGO */
+        #payment-section { display: none; margin-top: 30px; animation: fadeIn 0.5s ease; }
+        .payment-box {
+            background: #fff;
+            color: black;
+            border-radius: 25px;
+            padding: 30px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .crypto-logo-container {
+            width: 120px;
+            height: 120px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--usdt);
+            box-shadow: 0 0 20px rgba(38, 161, 123, 0.3);
+        }
+
+        .usdt-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--usdt);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 2rem;
+        }
+
+        .address-container {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            word-break: break-all;
+            margin: 15px 0;
+            border: 1px dotted #ccc;
+            font-weight: bold;
+        }
+
+        /* 4. CONFIGURACIÓN */
+        .setup-container {
+            width: 100%;
+            background: var(--dark);
+            border: 1px solid var(--gold);
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+        .input-box { margin-bottom: 15px; text-align: left; }
+        .input-box label { display: block; font-size: 0.65rem; color: var(--gold); margin-bottom: 5px; font-weight: bold; }
+        .input-box input {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            padding: 12px;
+            color: var(--neon);
+            border-radius: 5px;
+            font-family: monospace;
+            outline: none;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: black;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .btn-gold:hover { background: var(--gold-light); transform: scale(1.02); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .status { font-size: 0.65rem; color: var(--neon); margin-top: 15px; display: flex; align-items: center; justify-content: center; }
+        .dot { height: 6px; width: 6px; background: var(--neon); border-radius: 50%; margin-right: 6px; }
+
+        /* ALERTA DE ERROR ESTILIZADA */
+        #error-alert {
+            display: none;
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            text-align: left;
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 class="logo">Zweb</h1>
+        <div class="subtitle">Official Proxy Service</div>
+    </header>
+
+    <h3>1. Ubicación del Nodo</h3>
+    <div class="grid-countries" id="countryGrid">
+        <div class="item-country" onclick="selectItem(this)"><span>🇺🇸</span>USA</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇩🇴</span>Rep. Dom.</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇵🇷</span>Puerto Rico</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇪🇸</span>España</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇲🇽</span>México</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇨🇴</span>Colombia</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇬🇧</span>U. Kingdom</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇨🇦</span>Canadá</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇦🇪</span>Dubai</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇫🇷</span>Francia</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇩🇪</span>Alemania</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇮🇹</span>Italia</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇧🇷</span>Brasil</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇦🇷</span>Argentina</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇨🇱</span>Chile</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇵🇪</span>Perú</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇵🇦</span>Panamá</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇨🇷</span>Costa Rica</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇯🇵</span>Japón</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇰🇷</span>Corea Sur</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇨🇳</span>China</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇦🇺</span>Australia</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇷🇺</span>Rusia</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇳🇱</span>Holanda</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇨🇭</span>Suiza</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇸🇪</span>Suecia</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇵🇹</span>Portugal</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇮🇱</span>Israel</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇹🇷</span>Turquía</div>
+        <div class="item-country" onclick="selectItem(this)"><span>🇮🇳</span>India</div>
+    </div>
+
+    <h3>2. Planes de Acceso VIP</h3>
+    <div class="plans-list">
+        <div class="plan-card">
+            <div class="plan-name">ISP Residential Lite</div>
+            <div class="plan-price">$60 <span>USD</span></div>
+            <div class="plan-desc">1 IP Estática - 10GB Tráfico</div>
+            <button class="btn-gold" onclick="showStep2('Lite', 60)">Seleccionar Plan</button>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-name">Business Dedicated</div>
+            <div class="plan-price">$150 <span>USD</span></div>
+            <div class="plan-desc">IP Privada - Tráfico Ilimitado</div>
+            <button class="btn-gold" onclick="showStep2('Business', 150)">Seleccionar Plan</button>
+        </div>
+
+        <div class="plan-card" style="border: 1px solid var(--gold);">
+            <div class="plan-name">Mobile 5G Ultra</div>
+            <div class="plan-price">$300 <span>USD</span></div>
+            <div class="plan-desc">Rotación Ilimitada - Sim Real</div>
+            <button class="btn-gold" onclick="showStep2('Mobile 5G', 300)">Seleccionar Plan</button>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-name">Zweb Global Node</div>
+            <div class="plan-price">$500 <span>USD</span></div>
+            <div class="plan-desc">Acceso total 50 países - VIP Support</div>
+            <button class="btn-gold" onclick="showStep2('Global Node', 500)">Seleccionar Plan</button>
+        </div>
+    </div>
+
+    <div id="id-section" style="display:none; margin-top: 30px;">
+        <h3>3. Identificación de Cliente</h3>
+        <div class="setup-container" style="margin-top: 0;">
+            <div class="input-box">
+                <label>TELEGRAM O CORREO (Para entrega de credenciales)</label>
+                <input type="text" id="userContact" placeholder="@usuario o email">
+            </div>
+            <button class="btn-gold" onclick="validateAndPay()">Continuar al Pago</button>
+        </div>
+    </div>
+
+    <div id="payment-section">
+        <h3>4. Facturación <span id="selectedPlanName"></span></h3>
+        <div class="payment-box">
+            <div class="crypto-logo-container">
+                <div class="usdt-icon">₮</div>
+            </div>
+            
+            <strong style="color: #333; font-size: 1rem;">Pago vía USDT (BEP20)</strong>
+            <p style="color: #666; font-size: 0.8rem; margin: 10px 0;">
+                Monto exacto: <span style="color: var(--usdt); font-weight: bold; font-size: 1.2rem;" id="totalPrice"></span> USDT
+            </p>
+            
+            <div style="text-align: left; font-size: 0.75rem; color: #333; margin-top: 20px;">
+                <p style="margin-bottom: 5px;"><strong>Red:</strong> Binance Smart Chain (BEP20)</p>
+                <div class="address-container" id="walletAddr">0x8ca25e998965e574e097b83d19f4dad8c9755fe8</div>
+                <button onclick="copyAddr()" class="btn-gold" style="padding: 10px; font-size: 0.7rem;">Copiar Billetera</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="setup-container">
+        <h3 style="margin-top: 0; color: var(--gold); border: none;">5. Configuración del Túnel</h3>
+        <div class="input-box">
+            <label>HOST / DIRECCIÓN IP</label>
+            <input type="text" placeholder="Ej: 192.168.1.1">
+        </div>
+        <div class="input-box">
+            <label>PUERTO SOCKS5</label>
+            <input type="text" placeholder="1080">
+        </div>
+        <div class="input-box">
+            <label>USER ID (Asignado tras pago)</label>
+            <input type="text" id="finalUser" placeholder="zweb_user_XXXX">
+        </div>
+        <div class="input-box">
+            <label>PASSWORD</label>
+            <input type="password" placeholder="••••••••">
+        </div>
+        
+        <button class="btn-gold" id="btnActivar" onclick="intentarActivar()">Activar Proxy Ahora</button>
+        
+        <div id="error-alert">
+            <strong>FALLO DE SINCRONIZACIÓN:</strong><br>
+            No se ha detectado el depósito en la red BEP20 para este User ID. Por favor, complete el pago y espere 3 confirmaciones de red.
+        </div>
+
+        <div class="status"><div class="dot"></div> ENCRIPTACIÓN ACTIVA</div>
+    </div>
+
+    <footer style="margin-top: 60px; color: #444; font-size: 0.6rem;">
+        &copy; 2026 ZWEB OFICIAL - ALL RIGHTS RESERVED
+    </footer>
+</div>
+
+<script>
+    let currentPrice = 0;
+    let currentName = "";
+
+    function selectItem(el) {
+        document.querySelectorAll('.item-country').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
+    // Paso 2: Mostrar el campo de identificación
+    function showStep2(name, price) {
+        currentName = name;
+        currentPrice = price;
+        document.getElementById('id-section').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('id-section').offsetTop - 20, behavior: 'smooth' });
+    }
+
+    // Paso 3: Validar ID y mostrar pago
+    function validateAndPay() {
+        const contact = document.getElementById('userContact').value;
+        if(contact.length < 3) {
+            alert("Por favor, introduce un contacto válido.");
+            return;
+        }
+        document.getElementById('selectedPlanName').innerText = currentName;
+        document.getElementById('totalPrice').innerText = currentPrice;
+        document.getElementById('payment-section').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('payment-section').offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function copyAddr() {
+        const addr = document.getElementById('walletAddr').innerText;
+        navigator.clipboard.writeText(addr);
+        alert("¡Copiado! Pega la dirección en tu app de Binance.");
+    }
+
+    // Lógica de error realista
+    function intentarActivar() {
+        const user = document.getElementById('finalUser').value;
+        const btn = document.getElementById('btnActivar');
+        const alertBox = document.getElementById('error-alert');
+
+        if(user === "") {
+            alert("Introduce tu User ID.");
+            return;
+        }
+
+        btn.innerText = "VERIFICANDO BLOCKCHAIN...";
+        btn.disabled = true;
+        alertBox.style.display = 'none';
+
+        setTimeout(() => {
+            btn.innerText = "Activar Proxy Ahora";
+            btn.disabled = false;
+            alertBox.style.display = 'block';
+            window.scrollTo({ top: alertBox.offsetTop + 100, behavior: 'smooth' });
+        }, 2500);
+    }
+</script>
+
+</body>
+</html>
