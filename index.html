@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -381,29 +380,49 @@
         alert("¡Copiado! Pega la dirección en tu app de Binance.");
     }
 
-    // Lógica de error realista
+    // Simulación de conexión: solo se activa con la IP indicada
     function intentarActivar() {
-        const user = document.getElementById('finalUser').value;
+        const ip = document.querySelector('.setup-container input[placeholder="Ej: 192.168.1.1"]').value.trim();
+        const user = document.getElementById('finalUser').value.trim();
         const btn = document.getElementById('btnActivar');
         const alertBox = document.getElementById('error-alert');
+
+        if(ip === "") {
+            alert("Introduce la dirección IP.");
+            return;
+        }
 
         if(user === "") {
             alert("Introduce tu User ID.");
             return;
         }
 
-        btn.innerText = "VERIFICANDO BLOCKCHAIN...";
-        btn.disabled = true;
+        // IP configurada para la demo
+        if(ip !== "194.98.9.11") {
+            alert("IP no reconocida.");
+            return;
+        }
+
         alertBox.style.display = 'none';
+        btn.disabled = true;
+        btn.innerText = "🔄 CONECTANDO...";
 
         setTimeout(() => {
-            btn.innerText = "Activar Proxy Ahora";
-            btn.disabled = false;
-            alertBox.style.display = 'block';
-            window.scrollTo({ top: alertBox.offsetTop + 100, behavior: 'smooth' });
-        }, 2500);
+            btn.innerText = "🔍 VERIFICANDO SERVIDOR...";
+
+            setTimeout(() => {
+                btn.innerText = "⚡ ESTABLECIENDO CONEXIÓN...";
+
+                setTimeout(() => {
+                    btn.innerText = "✓ CONECTADO";
+                    btn.disabled = false;
+                }, 1500);
+
+            }, 1500);
+
+        }, 1500);
     }
 </script>
 
 </body>
-</html>
+    </html>
